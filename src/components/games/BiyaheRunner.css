@@ -1,0 +1,91 @@
+.biyahe {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 2px dashed var(--brown-soft);
+}
+
+.biyahe__stage {
+  position: relative;
+  height: 160px;
+  border: 3px solid var(--brown);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(180deg, #b7d0e8 0%, #dfe9c8 55%, #c4b089 55%);
+  margin: var(--space-4) 0;
+}
+
+.biyahe__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: repeating-linear-gradient(
+    90deg,
+    #8a734f,
+    #8a734f 12px,
+    #7a6544 12px,
+    #7a6544 24px
+  );
+}
+
+.biyahe__runner {
+  position: absolute;
+  left: 18%;
+  bottom: 30%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--brown);
+  background: var(--awareness-red);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.biyahe__scroll {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(35, 24, 19, 0.06) 40px,
+    rgba(35, 24, 19, 0.06) 80px
+  );
+  animation: scrollCity 1.2s linear infinite;
+  pointer-events: none;
+}
+
+.biyahe__score {
+  font-weight: 800;
+}
+
+.biyahe__pause,
+.biyahe__end {
+  background: var(--cream);
+  border: 3px solid var(--brown);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.biyahe__jump {
+  margin-top: var(--space-2);
+}
+
+@keyframes scrollCity {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -80px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biyahe__scroll {
+    animation: none;
+  }
+}

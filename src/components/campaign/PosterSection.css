@@ -1,0 +1,44 @@
+.poster-section {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.poster-section h2 {
+  color: var(--cream);
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.poster-section__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+.poster-frame {
+  margin: 0;
+  background: var(--cream);
+  border: 10px solid var(--cream-deep);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow);
+  max-width: 520px;
+  width: 100%;
+}
+
+.poster-frame img {
+  width: 100%;
+  border: 3px solid var(--brown);
+  border-radius: var(--radius-sm);
+}
+
+.poster-frame figcaption {
+  margin-top: var(--space-3);
+  color: var(--brown);
+  text-align: center;
+  font-weight: 600;
+}
+
+.poster-section .btn--primary {
+  border-color: var(--cream);
+}

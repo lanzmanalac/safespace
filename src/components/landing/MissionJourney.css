@@ -1,0 +1,157 @@
+.mission {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(35, 24, 19, 0.04),
+    transparent
+  );
+}
+
+.mission__path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.mission__path::before {
+  content: "";
+  position: absolute;
+  left: 1.15rem;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 4px;
+  background: var(--cream-deep);
+  border-radius: 999px;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.mission--played .mission__path::before {
+  animation: pathGrow 5.5s ease forwards;
+}
+
+.mission__stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.mission--played .mission__stage {
+  animation: stageIn 0.55s ease forwards;
+  animation-delay: calc(0.35s + var(--i) * 0.95s);
+}
+
+.mission__node {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: var(--outline);
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  z-index: 1;
+}
+
+.mission__card {
+  background: var(--white);
+  border: var(--outline);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-soft);
+}
+
+.mission__card h3 {
+  margin-bottom: var(--space-2);
+  font-size: 1.25rem;
+}
+
+.mission__card p {
+  margin: 0;
+  color: var(--brown-soft);
+}
+
+@media (min-width: 900px) {
+  .mission__path {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-3);
+    align-items: stretch;
+    padding-top: 2.5rem;
+  }
+
+  .mission__path::before {
+    left: 8%;
+    right: 8%;
+    top: 1.2rem;
+    bottom: auto;
+    width: auto;
+    height: 4px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .mission--played .mission__path::before {
+    animation: pathGrowX 5.5s ease forwards;
+  }
+
+  .mission__stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mission__card {
+    min-height: 100%;
+  }
+}
+
+@keyframes pathGrow {
+  to {
+    transform: scaleY(1);
+    background: var(--burnt-orange);
+  }
+}
+
+@keyframes pathGrowX {
+  to {
+    transform: scaleX(1);
+    background: var(--burnt-orange);
+  }
+}
+
+@keyframes stageIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission--played .mission__path::before,
+  .mission--played .mission__stage {
+    animation: none;
+  }
+
+  .mission--played .mission__path::before {
+    transform: scaleY(1);
+    background: var(--burnt-orange);
+  }
+
+  @media (min-width: 900px) {
+    .mission--played .mission__path::before {
+      transform: scaleX(1);
+    }
+  }
+
+  .mission--played .mission__stage {
+    opacity: 1;
+    transform: none;
+  }
+}

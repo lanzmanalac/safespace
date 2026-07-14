@@ -1,0 +1,103 @@
+.myth-grid,
+.story-grid,
+.care-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 750px) {
+  .myth-grid,
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.myth-item {
+  min-width: 0;
+}
+
+.myth-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.myth-card__toggle {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  min-height: 120px;
+  color: inherit;
+}
+
+.myth-card__prompt {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.myth-card__hint {
+  margin: 0;
+  color: var(--olive-dark);
+}
+
+.myth-card__answer {
+  margin: 0 var(--space-4) var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  color: var(--brown-soft);
+}
+
+.myth-card__answer p {
+  margin: 0;
+}
+
+.story-card__toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.story-card__toggle em {
+  display: block;
+  margin-top: var(--space-2);
+  font-style: normal;
+  color: var(--burnt-orange-dark);
+  font-weight: 700;
+}
+
+.story-card__body {
+  margin-top: var(--space-4);
+}
+
+.care-card__letter {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: var(--burnt-orange);
+  color: var(--cream);
+  margin: 0 0 var(--space-3);
+}
+
+.stigma-hub__stats h3 {
+  margin-bottom: var(--space-3);
+}

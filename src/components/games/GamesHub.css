@@ -1,0 +1,31 @@
+.games-pick {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .game-pick {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.game-pick__card {
+  border: 3px solid var(--brown);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--cream);
+}
+
+.game-pick__card--primary {
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.game-pick__card h3 {
+  margin-bottom: var(--space-2);
+}
+
+.game-pick__card p:last-child {
+  margin: 0;
+}
